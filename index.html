@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>期末考 Quizlet 練習</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <main class="app-container">
+        <!-- Start Screen -->
+        <section id="start-screen" class="screen active">
+            <h1 class="title">期末考題庫練習</h1>
+            <p class="subtitle">準備好挑戰了嗎？</p>
+            
+            <!-- Tabs Navigation -->
+            <div class="tabs-nav">
+                <button class="tab-btn active" data-target="tab-quiz">開始測驗</button>
+                <button class="tab-btn" data-target="tab-notes">重點整理</button>
+            </div>
+
+            <!-- Tab Content: Quiz Settings -->
+            <div id="tab-quiz" class="tab-content active">
+                <div class="settings" style="flex-wrap: wrap; gap: 10px; flex-direction: column; align-items: flex-start;">
+                    <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+                        <div>
+                            <label for="num-questions" style="font-weight: 600; margin-right: 5px;">本次測驗題數：</label>
+                            <input type="number" id="num-questions" min="1" value="15" style="padding: 8px; border-radius: 8px; border: 1px solid var(--primary); width: 80px; font-size: 1rem;">
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 5px;">
+                            <input type="checkbox" id="star-mode-toggle" style="width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer;">
+                            <label for="star-mode-toggle" style="font-weight: 600; cursor: pointer;">只練星號題</label>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: 10px; margin-top: 5px; width: 100%;">
+                        <label for="pool-mode-select" style="font-weight: 600;">出題範圍：</label>
+                        <select id="pool-mode-select" style="padding: 8px; border-radius: 8px; border: 1px solid var(--primary); font-size: 1rem; flex-grow: 1; max-width: 250px; background: white; cursor: pointer;">
+                            <option value="unmastered">優先練新題 (不含已掌握)</option>
+                            <option value="all">混合抽題 (包含已掌握)</option>
+                            <option value="mastered">只練已掌握 (複習模式)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="mastery-section" style="width: 100%; margin-top: 20px; background: rgba(255,255,255,0.5); padding: 15px; border-radius: 12px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="font-weight: 700;">整體掌握進度</span>
+                        <span id="mastery-text" style="font-weight: 700; color: var(--primary);">0 / 50</span>
+                    </div>
+                    <div class="progress-container" style="margin-bottom: 15px;">
+                        <div class="progress-bar" id="mastery-bar" style="width: 0%; background: linear-gradient(90deg, #10b981, #34d399);"></div>
+                    </div>
+                    <button id="reset-progress-btn" class="btn secondary-btn" style="width: 100%; padding: 10px; font-size: 0.9rem;">↺ 進度歸零</button>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 25px;">
+                    <button id="start-btn" class="btn primary-btn">開始測驗</button>
+                </div>
+            </div>
+
+            <!-- Tab Content: Key Concepts (Notes) -->
+            <div id="tab-notes" class="tab-content hidden">
+                <div class="notes-container">
+                    <div class="note-card"><h3>1. 班傑明·葛拉漢 (Benjamin Graham)</h3><p>價值投資之父。強調投資者應將市場下跌視為<span class="highlight">「以更低價格增持的機會」</span>（安全邊際），與投機者的恐懼形成對比。</p></div>
+                    <div class="note-card"><h3>2. 華倫·巴菲特 (Warren Buffett)</h3><p>股神傳奇與投資智慧。其成功源自持續的自我教育與<span class="highlight">尋找具有長期護城河的優質企業</span>。</p></div>
+                    <div class="note-card"><h3>3. 查理·蒙格 (Charlie Munger)</h3><p>巴菲特的黃金搭檔。提倡<span class="highlight">「多元思維模型」</span>與反向思考，強調跨學科知識在投資決策中的重要性。</p></div>
+                    <div class="note-card"><h3>4. 彼得·林區 (Peter Lynch)</h3><p>麥哲倫基金傳奇經理人。主張<span class="highlight">「從生活觀察到基本面研究」</span>，認為一般散戶能從日常生活中發掘出十倍股 (Tenbagger)。</p></div>
+                    <div class="note-card"><h3>5. 菲利普·費雪 (Philip Fisher)</h3><p>提出<span class="highlight">「Scuttlebutt 方法」</span>（閒聊法），強調向產業相關人士蒐集第一手資訊。主張<span class="highlight">集中投資</span>，反對過度分散風險。</p></div>
+                    <div class="note-card"><h3>6. 約翰·柏格 (John Bogle)</h3><p>先鋒集團 (Vanguard) 創辦人。指數型基金之父，強調<span class="highlight">「低成本被動投資」</span>能為長期投資人帶來超越多數主動基金的報酬。</p></div>
+                    <div class="note-card"><h3>7. 喬治·索羅斯 (George Soros)</h3><p>量子基金創辦人。核心理念為<span class="highlight">「反身性理論 (Reflexivity)」</span>，認為市場參與者的偏見會影響市場基本面，進而引發泡沫與崩盤。</p></div>
+                    <div class="note-card"><h3>8. 雷·達里歐 (Ray Dalio)</h3><p>橋水基金創辦人。提倡<span class="highlight">「全天候 (All Weather) 投資策略」</span>與極度透明的企業文化原則 (Principles)。</p></div>
+                    <div class="note-card"><h3>9. 吉姆·西蒙斯 (Jim Simons)</h3><p>文藝復興科技 (Renaissance Technologies) 創辦人。利用<span class="highlight">高頻交易與量化數學模型</span>創造出驚人的大獎章基金績效。</p></div>
+                    <div class="note-card"><h3>10. 霍華·馬克斯 (Howard Marks)</h3><p>橡樹資本創辦人。強調<span class="highlight">「了解市場週期」</span>與第二層思考，重視風險控管更勝於單純追求高報酬。</p></div>
+                    <div class="note-card"><h3>11. RWA (Real World Assets)</h3><p>將現實世界資產<span class="highlight">代幣化 (Tokenization)</span> 上鏈，為傳統資產帶來更高的流動性與透明度。</p></div>
+                    <div class="note-card"><h3>12. AI Agent 在金融業的應用</h3><p>探討 AI 代理在未來的趨勢，包含自動化客服、理財顧問與<span class="highlight">智能化交易決策執行</span>。</p></div>
+                    <div class="note-card"><h3>13. FinTech 發展潛力探討</h3><p>分析當前<span class="highlight">數位金融轉型</span>下，新創公司面臨的機會與監管挑戰。</p></div>
+                    <div class="note-card"><h3>14. FinTech 新創案例綜合分析</h3><p>剖析各類新創如何透過技術切入傳統金融的<span class="highlight">未被服務客群 (Underserved Segments)</span>。</p></div>
+                    <div class="note-card"><h3>15. Plaid</h3><p>被譽為<span class="highlight">「現代金融的隱形基礎設施」</span>，提供 API 讓各種金融科技 App 能安全地連結使用者的銀行帳戶資料。</p></div>
+                    <div class="note-card"><h3>16. Upstart</h3><p>核心定位是<span class="highlight">「AI lending marketplace」</span>（人工智慧貸款媒合平台），利用非傳統數據評估信用風險，提高核貸率。</p></div>
+                    <div class="note-card"><h3>17. Chainalysis</h3><p>解決金融機構<span class="highlight">「防制洗錢 (AML)」</span>核心痛點。具備<span class="highlight">抗週期性</span>，因其主要收入來自穩定的<span class="highlight">政府與公部門合約</span>。</p></div>
+                    <div class="note-card"><h3>18. Nubank</h3><p>拉丁美洲最大的數位銀行。主要客群為<span class="highlight">無法取得傳統銀行服務或不滿意高額手續費的廣大基層民眾</span>。</p></div>
+                    <div class="note-card"><h3>19. Revolut</h3><p>來自英國的 Neobank，透過單一 App 提供<span class="highlight">無國界轉帳、換匯與投資</span>等全方位金融服務，主打低手續費。</p></div>
+                    <div class="note-card"><h3>20. OakNorth</h3><p>英國銀行，目標客群為<span class="highlight">「Missing Middle (中小企業)」</span>。另一重要獲利來源為<span class="highlight">將 AI 信貸分析平台授權給其他國家的銀行</span>。</p></div>
+                    <div class="note-card"><h3>21. Robinhood</h3><p>創立初期首創<span class="highlight">「零手續費 (Commission-Free)」</span>股票交易模式。營收極度依賴<span class="highlight">高槓桿期權與加密貨幣</span>等高波動資產。</p></div>
+                    <div class="note-card"><h3>22. 數位金融創新實務探討</h3><p>針對金融科技新創的商業模式、獲客成本與<span class="highlight">長期護城河</span>進行分析。</p></div>
+                    <div class="note-card"><h3>23. Coinbase</h3><p>為降低加密市場牛熊市風險，近年成功發展<span class="highlight">「訂閱與服務」收入</span>（如 USDC 穩定幣利息分成、質押收益）以獲取穩定現金流。</p></div>
+                    <div class="note-card"><h3>24. Klarna</h3><p>BNPL (先買後付) 平台。客群為<span class="highlight">想要先買但希望分期支付的年輕人</span>。劣勢在於須面對監管機構將其<span class="highlight">納入傳統信貸法規框架</span>的挑戰。</p></div>
+                    <div class="note-card"><h3>25. OwlTing 奧丁丁集團</h3><p>台灣區塊鏈新創，致力於<span class="highlight">區塊鏈技術應用與全球代幣化支付結算藍圖</span>，解決傳統跨境支付的高成本與延遲問題。</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen hidden">
+            <header class="quiz-header">
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="quiz-meta">
+                    <span id="round-indicator" class="badge">Round 1</span>
+                    <span id="question-counter">1 / 50</span>
+                </div>
+            </header>
+
+            <div class="question-card">
+                <div class="question-header" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 15px;">
+                    <h2 id="question-text" style="flex-grow: 1;">載入中...</h2>
+                    <button id="star-btn" class="star-btn" aria-label="標記此題" title="標記/取消標記此題">★</button>
+                </div>
+            </div>
+
+            <div class="options-grid" id="options-grid">
+                <!-- Options will be injected here by JS -->
+            </div>
+
+            <footer class="quiz-footer">
+                <div id="feedback-message" class="feedback hidden">正確！</div>
+                <button id="next-btn" class="btn secondary-btn hidden">下一題 ➜</button>
+            </footer>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen hidden">
+            <h1 class="title">回合結束！</h1>
+            <div class="results-summary">
+                <div class="result-stat">
+                    <span class="stat-value" id="correct-count">0</span>
+                    <span class="stat-label">答對</span>
+                </div>
+                <div class="result-stat">
+                    <span class="stat-value" id="wrong-count">0</span>
+                    <span class="stat-label">答錯</span>
+                </div>
+            </div>
+            
+            <div id="perfect-score-msg" class="hidden">
+                <h2 class="celebration">🎉 太棒了！這批題目已完全掌握。</h2>
+                
+                <div id="next-batch-setup">
+                    <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 15px;">目前總掌握進度：<span id="result-mastery-text" style="color: var(--primary);">0 / 50</span></p>
+                    <div class="settings" style="justify-content: center; margin-bottom: 20px;">
+                        <label for="next-batch-num" style="font-weight: 600; margin-right: 10px;">下一批想挑戰幾題？</label>
+                        <input type="number" id="next-batch-num" min="1" value="5" style="padding: 8px; border-radius: 8px; border: 1px solid var(--primary); width: 80px; font-size: 1rem;">
+                    </div>
+                    <button id="next-batch-btn" class="btn primary-btn">抽取下一批新題</button>
+                    <button id="return-home-early-btn" class="btn secondary-btn" style="margin-left: 10px;">先回首頁</button>
+                </div>
+
+                <div id="all-mastered-msg" class="hidden">
+                    <h2 class="celebration" style="color: #ea580c; font-size: 1.8rem; margin: 30px 0;">🏆 恭喜！你已 100% 掌握題庫中的所有題目！🏆</h2>
+                    <button id="return-home-btn" class="btn primary-btn">返回首頁</button>
+                </div>
+            </div>
+
+            <div id="continue-msg" class="hidden">
+                <h3 style="margin-bottom: 10px;">本輪錯誤題數：<span id="wrong-count-text" class="wrong"></span> 題</h3>
+                <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
+                    <button id="next-round-btn" class="btn primary-btn">只練錯題</button>
+                    <button id="pause-home-btn" class="btn secondary-btn">先回首頁</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
